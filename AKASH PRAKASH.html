@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Akash Prakash | Data Entry & Document Control Professional</title>
+
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #2563eb;
+            --accent-light: #60a5fa;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --text: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.97);
+            padding: 16px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-light);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-light);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(
+                rgba(15, 23, 42, 0.95),
+                rgba(30, 41, 59, 0.95)
+            );
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            padding: 120px 8% 70px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-light);
+        }
+
+        .hero h2 {
+            font-size: 24px;
+            font-weight: normal;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            font-size: 17px;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: var(--accent);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 6px;
+            margin-right: 12px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #1d4ed8;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #64748b;
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* General Sections */
+        section {
+            padding: 85px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+        }
+
+        /* About */
+        .about-container {
+            max-width: 900px;
+            margin: auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Experience */
+        .experience-card {
+            max-width: 950px;
+            margin: auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .job-title {
+            color: var(--primary);
+            font-size: 25px;
+        }
+
+        .company {
+            color: var(--accent);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .date {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .experience-card ul {
+            padding-left: 20px;
+        }
+
+        .experience-card li {
+            margin-bottom: 10px;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(180px, 1fr)
+            );
+            gap: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Education */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(230px, 1fr)
+            );
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .education-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .education-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Languages */
+        .language-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .language {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 15px 25px;
+            border-radius: 30px;
+        }
+
+        /* Contact */
+        .contact {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact .section-title h2 {
+            color: var(--white);
+        }
+
+        .contact .section-title p {
+            color: #cbd5e1;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .contact-info a,
+        .contact-info span {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-light);
+        }
+
+        /* Footer */
+        footer {
+            background: #020617;
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 110px 6% 60px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero h2 {
+                font-size: 20px;
+            }
+
+            section {
+                padding: 65px 6%;
+            }
+
+            .experience-card,
+            .about-container {
+                padding: 25px;
+            }
+
+            .btn {
+                margin-bottom: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="logo">AKASH<span>.</span></a>
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#languages">Languages</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <h1>
+                Hello, I'm<br>
+                <span>Akash Prakash</span>
+            </h1>
+
+            <h2>
+                Data Entry & Document Control Professional<br>
+                ISPS Documentation | Port Operations
+            </h2>
+
+            <p>
+                Detail-oriented professional with experience in data entry,
+                document handling, vessel documentation, ISPS reporting,
+                record management, and operational support at Khalifa Port,
+                Abu Dhabi.
+            </p>
+
+            <a href="#experience" class="btn">
+                View My Experience
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Contact Me
+            </a>
+
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+
+        <div class="section-title">
+            <h2>About Me</h2>
+            <p>Professional Profile</p>
+        </div>
+
+        <div class="about-container">
+
+            <p>
+                I am a detail-oriented Data Entry and Document Handling
+                professional currently supporting ISPS documentation and
+                daily port operations at Khalifa Port, Abu Dhabi.
+            </p>
+
+            <br>
+
+            <p>
+                My experience includes managing vessel documentation,
+                operational records, incident and violation reports,
+                gate pass applications, NOCs, CCTV reports, bunkering
+                documentation, and confidential company records.
+            </p>
+
+            <br>
+
+            <p>
+                I have strong skills in Microsoft Excel, Word, and Outlook,
+                with a focus on accuracy, organization, confidentiality,
+                and effective communication.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+
+        <div class="section-title">
+            <h2>Professional Experience</h2>
+            <p>My Current Role and Responsibilities</p>
+        </div>
+
+        <div class="experience-card">
+
+            <h3 class="job-title">
+                Document Handler – ISPS Helpdesk
+            </h3>
+
+            <p class="company">
+                Khalifa Port, Abu Dhabi Terminals, UAE
+            </p>
+
+            <p class="date">
+                August 2025 – Present
+            </p>
+
+            <ul>
+                <li>
+                    Handle and maintain ISPS-related documentation in
+                    accordance with port procedures and operational
+                    requirements.
+                </li>
+
+                <li>
+                    Perform daily data entry for vessel activities,
+                    incidents, violations, bunkering activities,
+                    deliveries, and other operational information.
+                </li>
+
+                <li>
+                    Maintain vessel documentation including crew sign-on
+                    and sign-off records, offshore documents, vessel
+                    deliveries, and Declarations of Security.
+                </li>
+
+                <li>
+                    Prepare and maintain daily 24-hour ISPS reports and
+                    monthly incident and violation reports.
+                </li>
+
+                <li>
+                    Maintain CCTV reports and documentation related to
+                    equipment damage and operational incidents.
+                </li>
+
+                <li>
+                    Manage bunkering documentation and ensure accurate
+                    vessel information and records.
+                </li>
+
+                <li>
+                    Process and maintain port gate pass applications for
+                    visitors and port personnel.
+                </li>
+
+                <li>
+                    Prepare and maintain daily, monthly, and annual NOCs
+                    related to port and vessel activities.
+                </li>
+
+                <li>
+                    Coordinate with Security, Operations, Engineering,
+                    Planning, IT, and Facility departments.
+                </li>
+
+                <li>
+                    Use Microsoft Excel, Word, and Outlook for data entry,
+                    report preparation, document management, and
+                    communication.
+                </li>
+            </ul>
+
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+
+        <div class="section-title">
+            <h2>Core Skills</h2>
+            <p>Professional and Technical Expertise</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">Data Entry</div>
+            <div class="skill-card">Document Control</div>
+            <div class="skill-card">Document Management</div>
+            <div class="skill-card">Record Keeping</div>
+            <div class="skill-card">Microsoft Excel</div>
+            <div class="skill-card">Microsoft Word</div>
+            <div class="skill-card">Microsoft Outlook</div>
+            <div class="skill-card">Report Preparation</div>
+            <div class="skill-card">ISPS Documentation</div>
+            <div class="skill-card">Vessel Documentation</div>
+            <div class="skill-card">Email Communication</div>
+            <div class="skill-card">Access Management</div>
+            <div class="skill-card">Problem Solving</div>
+            <div class="skill-card">Time Management</div>
+            <div class="skill-card">Team Collaboration</div>
+            <div class="skill-card">Confidential Record Handling</div>
+
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+
+        <div class="section-title">
+            <h2>Education</h2>
+            <p>Academic Background</p>
+        </div>
+
+        <div class="education-grid">
+
+            <div class="education-card">
+                <h3>Diploma</h3>
+                <p>Computer Hardware Engineering</p>
+            </div>
+
+            <div class="education-card">
+                <h3>Diploma</h3>
+                <p>Financial Accounting</p>
+            </div>
+
+            <div class="education-card">
+                <h3>Higher Secondary</h3>
+                <p>Biology Science</p>
+                <strong>84%</strong>
+            </div>
+
+            <div class="education-card">
+                <h3>SSLC</h3>
+                <strong>100%</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Languages -->
+    <section id="languages">
+
+        <div class="section-title">
+            <h2>Languages</h2>
+            <p>Languages I Can Communicate In</p>
+        </div>
+
+        <div class="language-container">
+
+            <div class="language">
+                Malayalam — Native
+            </div>
+
+            <div class="language">
+                Hindi — Fluent
+            </div>
+
+            <div class="language">
+                Tamil — Fluent
+            </div>
+
+            <div class="language">
+                English — Good
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+
+        <div class="section-title">
+
+            <h2>Let's Connect</h2>
+
+            <p>
+                Open to opportunities in Data Entry, Document Control,
+                Administration, Records Management, and Operational Support.
+            </p>
+
+        </div>
+
+        <div class="contact-info">
+
+            <span>📍 Abu Dhabi, UAE</span>
+
+            <a href="mailto:akashprakash9979@gmail.com">
+                ✉ akashprakash9979@gmail.com
+            </a>
+
+            <a href="tel:+971568048722">
+                📞 +971 568048722
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 Akash Prakash. All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>
